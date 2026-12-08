@@ -39,6 +39,7 @@ import Diagnostic_policy from './components/contact/Diagnostic_policy.jsx'
 import ComingSoon from './components/services/ComingSoon.jsx'
 import Diagonistic from './components/profile/Diagonistic.jsx'
 import TermsAndConditions from './components/contact/TermsAndConditions.jsx'
+import DataDeletionRequest from './components/contact/DataDeletionRequest.jsx'
 import { label } from 'framer-motion/client'
 import DiagonisticProfile from './components/profile/DiagonisticProfile.jsx'
 import DiagonisticList from './components/profile/DiagonisticList.jsx'
@@ -60,7 +61,7 @@ const GlobalFloatingBackButton = () => {
   if (location.pathname === '/') return null;
 
   const pathsWithNavbar = [
-    '/contact', '/signup', '/onboarding', '/services', '/about', '/list', '/doctor_list', '/hospital_list', '/map'
+    '/contact', '/signup', '/onboarding', '/services', '/about', '/list', '/doctor_list', '/hospital_list', '/map', '/data-deletion', '/data_deletion'
   ];
   const dynamicNavbarPatterns = [
     /^\/doctor_profile\//,
@@ -206,6 +207,8 @@ const [error, setError] = useState(null);
                 <Route path="/dp" element={<Diagnostic_policy/>} />
                 <Route path="/bsp" element={<BookStandard/>} />
                 <Route path="/terms" element={<TermsAndConditions/>} />
+                <Route path="/data-deletion" element={<><Navbar/><DataDeletionRequest/><Footer/></>} />
+                <Route path="/data_deletion" element={<Navigate to="/data-deletion" replace />} />
                 <Route path="/coming" element={<ComingSoon/>} />
                 <Route path="/test" element={<Testing/>} />
                 <Route path="/panel" element={<PanelConfiguration/>} />

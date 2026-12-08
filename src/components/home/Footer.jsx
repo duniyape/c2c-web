@@ -26,6 +26,7 @@ const Footer = () => {
     const linkItems = [
         { name: 'Privacy Policy', path: '/privacy_policy' },
         { name: 'Terms & Conditions', path: '/terms' },
+        { name: 'Data Deletion Request', path: '/data-deletion' },
     ];
 
     const onboardingItems = [
@@ -35,7 +36,7 @@ const Footer = () => {
     ];
 
     return (
-        <div
+        <footer
             style={{
                 backgroundColor: primaryColor,
                 color: 'white',
@@ -60,17 +61,17 @@ const Footer = () => {
             >
                 {/* About Column */}
                 <div style={{ flex: isMobile ? '1 1 100%' : '1.5', minWidth: '250px', textAlign: isMobile ? 'center' : 'left' }}>
-                    <img 
-                        src={footerLogo} 
-                        alt="Logo" 
-                        style={{ 
-                            filter: 'brightness(1)', 
-                            marginBottom: '20px', 
-                            maxWidth: '180px', 
+                    <img
+                        src={footerLogo}
+                        alt="Logo"
+                        style={{
+                            filter: 'brightness(1)',
+                            marginBottom: '20px',
+                            maxWidth: '180px',
                             height: 'auto',
                             display: isMobile ? 'block' : 'inline-block',
                             margin: isMobile ? '0 auto 20px' : '0 0 20px'
-                        }} 
+                        }}
                     />
                     <p style={{ fontSize: '14px', lineHeight: '22px', opacity: 0.8 }}>
                         Completely promote interdependent systems for latest update news this Medical.
@@ -107,21 +108,55 @@ const Footer = () => {
                     <h4 style={{ fontSize: '18px', marginBottom: '15px', color: secondaryColor }}>Useful Links</h4>
                     <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                         {linkItems.map((item) => (
-                            <li key={item.name} style={{ marginBottom: '10px' }}>
-                                <span
-                                    onClick={() => navigate(item.path)}
-                                    style={{
-                                        color: 'white',
-                                        transition: '0.3s',
-                                        fontSize: '15px',
-                                        cursor: 'pointer',
-                                        display: 'inline-block'
-                                    }}
-                                    onMouseOver={(e) => (e.target.style.color = secondaryColor)}
-                                    onMouseOut={(e) => (e.target.style.color = 'white')}
-                                >
-                                    {item.name}
-                                </span>
+                            <li key={item.name} style={{ marginBottom: '12px' }}>
+                                {item.isButton ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => navigate(item.path)}
+                                        className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                        style={{
+                                            backgroundColor: 'rgba(0, 126, 255, 0.16)',
+                                            color: 'white',
+                                            border: `1px solid ${secondaryColor}`,
+                                            borderRadius: '8px',
+                                            padding: '7px 14px',
+                                            fontSize: '14px',
+                                            fontWeight: 600,
+                                            cursor: 'pointer',
+                                            transition: 'background-color 0.25s ease, transform 0.2s ease',
+                                            display: 'inline-block',
+                                        }}
+                                        onMouseOver={(e) => {
+                                            e.currentTarget.style.backgroundColor = secondaryColor;
+                                        }}
+                                        onMouseOut={(e) => {
+                                            e.currentTarget.style.backgroundColor = 'rgba(0, 126, 255, 0.16)';
+                                        }}
+                                    >
+                                        {item.name}
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        onClick={() => navigate(item.path)}
+                                        className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                        style={{
+                                            background: 'none',
+                                            border: 'none',
+                                            padding: 0,
+                                            color: 'white',
+                                            transition: '0.3s',
+                                            fontSize: '15px',
+                                            cursor: 'pointer',
+                                            display: 'inline-block',
+                                            fontFamily: 'inherit',
+                                        }}
+                                        onMouseOver={(e) => (e.currentTarget.style.color = secondaryColor)}
+                                        onMouseOut={(e) => (e.currentTarget.style.color = 'white')}
+                                    >
+                                        {item.name}
+                                    </button>
+                                )}
                             </li>
                         ))}
                     </ul>
@@ -187,7 +222,7 @@ const Footer = () => {
                 <p style={{ margin: 0, opacity: 0.7 }}>
                     © {new Date().getFullYear()} Care2Connect. All Rights Reserved.
                 </p>
-                
+
                 <p style={{ margin: 0 }}>
                     Managed by{' '}
                     <a
@@ -203,7 +238,7 @@ const Footer = () => {
                     {' '}Private Limited
                 </p>
             </div>
-        </div>
+        </footer>
     );
 };
 
